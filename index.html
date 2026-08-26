@@ -1,378 +1,855 @@
-<!DOCTYPE HTML>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-  <meta name="google-site-verification" content="wYokbisW02WRgHviG0RA60YHPoIJGgDmuNf7jx-mN5E"/>
-  <title>Atula Tejaswi</title>
-  <meta name="author" content="Jon Barron">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" type="image/png" href="files/me.jpeg">
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="wYokbisW02WRgHviG0RA60YHPoIJGgDmuNf7jx-mN5E"/>
+<title>Atula Tejaswi</title>
+<meta name="author" content="Jon Barron">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="files/me.jpeg">
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 800px;
-      margin: 20px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      text-align: center;
-      color: #333;
-    }
-    p {
-      text-align: justify;
-    }
-    .center {
-      text-align: center;
-    }
-    .publication-list {
-      list-style-type: none;
-      padding: 0;
-    }
-    .publication-item {
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #eee;
-    }
-    a {
-      color: brown;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    img.profile {
-      display: block;
-      margin: 0 auto;
-      width: 150px; /* Slightly larger size while maintaining original proportions */
-      height: auto; /* Maintain aspect ratio */
-      float: right; /* Float to the right of the text */
-      margin-left: 20px; /* Space between image and text */
-    }
+<style>
+  :root{
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #4d4d4d;
+    --muted: #8c8c88;
+    --rule: #e7e6e1;
+    --accent: #1a1a1a;
+    --accent-ink: #000000;
+    --accent-soft: #f1f0eb;
+    --accent-contrast: #ffffff;
+    --focus: #1a1a1a;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(20,22,26,0.04), 0 8px 24px rgba(20,22,26,0.05);
+    color-scheme: light;
+  }
 
-    /* Mobile-friendly adjustments */
-    @media screen and (max-width: 600px) {
-      .container {
-        padding: 0 10px;
-      }
-      h1, h2 {
-        font-size: 24px;
-      }
-      p {
-        font-size: 14px;
-      }
-      .publication-item {
-        font-size: 14px;
-      }
-    }
+  html[data-theme="dark"]{
+    --bg: #121212;
+    --surface: #191919;
+    --ink: #f2f2f0;
+    --ink-soft: #c9c9c5;
+    --muted: #8f8f8a;
+    --rule: #2c2c2a;
+    --accent: #f2f2f0;
+    --accent-ink: #ffffff;
+    --accent-soft: #232323;
+    --accent-contrast: #121212;
+    --focus: #f2f2f0;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
 
-    .papertitle a {
-        color: brown;
-        text-decoration: none;
-        transition: text-decoration 0.3s ease;
-    }
+  *{ box-sizing: border-box; }
 
-    .papertitle a:hover {
-        text-decoration: underline;
-    }
+  html{ scroll-behavior: smooth; }
 
-  </style>
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--accent-soft); color: var(--accent-ink); }
+
+  :focus-visible{
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px 0 0;
+  }
+
+  .theme-toggle{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .theme-toggle:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .theme-toggle svg{ width: 13px; height: 13px; display: block; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 40px 0 44px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-top{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+
+  h1{
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(30px, 5.5vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .bio p{
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+  .bio p:last-child{ margin-bottom: 0; }
+
+  .avatar{
+    width: 148px;
+    height: 148px;
+    flex: none;
+    border-radius: 22px;
+    object-fit: cover;
+    object-position: 50% 50%;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow);
+  }
+
+  .links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .pill{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    color: var(--ink-soft);
+    border: 1px solid var(--rule);
+    padding: 7px 13px;
+    border-radius: 999px;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+  }
+  .pill:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* ---------- interests ---------- */
+  .interests{
+    padding: 40px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .interests h2, .pubs h2{
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0 0 16px;
+  }
+
+  .interests p{
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 14px;
+  }
+  .interests p:last-child{ margin-bottom: 0; }
+
+  .tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .tag{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--accent-soft);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+
+  /* ---------- experience ---------- */
+  .experience{
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .exp-group + .exp-group{
+    margin-top: 14px;
+  }
+
+  .exp-item{
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 16px;
+    padding: 11px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .exp-item:first-child{ border-top: none; }
+
+  .exp-when{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+
+  .exp-role{
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .exp-role a{
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-role a:hover{
+    border-bottom-color: var(--ink);
+  }
+
+  .exp-org{
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-top: 1px;
+  }
+
+  /* ---------- collaborations (bottom section) ---------- */
+  .collab-section{
+    padding: 36px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .collab-section h2{
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0 0 14px;
+  }
+  .collab-section p{
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0;
+  }
+  .collab-section a{
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 2px;
+  }
+  .collab-section a:hover{
+    text-decoration-color: var(--ink);
+  }
+
+  /* ---------- publications ---------- */
+  .pubs{ padding: 40px 0 80px; }
+
+  .pubs-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .pub-note{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 30px;
+  }
+
+  .filter-btn{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px;
+    background: none;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .filter-btn:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-btn.active{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .pub-list{
+    position: relative;
+    border-left: 1px solid var(--rule);
+    margin-left: 22px;
+  }
+
+  .pub{
+    position: relative;
+    padding: 0 0 30px 26px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .pub.in-view{ opacity: 1; transform: translateY(0); }
+  .pub.hide{ display: none; }
+
+  .pub-dot{
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .pub:hover .pub-dot{
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .pub-card{
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .pub:hover .pub-card{
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+
+  .pub-venue{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .pub-title{
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+  }
+  .pub-title a{
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    transition: background-size 0.25s ease;
+  }
+  .pub-title a:hover{ background-size: 100% 1.5px; }
+
+  .pub-authors{
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+  .pub-authors strong{ color: var(--ink); }
+
+  .authors-toggle{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 1px dotted var(--accent);
+  }
+  .authors-toggle:hover{ color: var(--accent-ink); }
+
+  .authors-extra{ display: none; }
+  .authors-extra.expanded{ display: inline; }
+
+  .pub-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pub-actions a{
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: all 0.18s ease;
+  }
+  .pub-actions a:hover{
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  footer{
+    padding: 30px 0 60px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (max-width: 600px){
+    .hero-top{ gap: 16px; margin-bottom: 22px; }
+    .avatar{ width: 84px; height: 84px; border-radius: 16px; }
+    .exp-item{ grid-template-columns: 92px 1fr; gap: 12px; }
+    .pub-list{ margin-left: 14px; }
+    .pub{ padding-left: 18px; }
+    .pub-dot{ left: -4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .pub{ opacity: 1; transform: none; }
+  }
+</style>
 </head>
-
 <body>
 
-  <!-- About Section -->
-  <div class="container" id="about">
-    <h1>Atula Tejaswi</h1>
-    <img src="files/me.jpeg" alt="Atula Tejaswi" class="profile">
-    <p>
-      I am a PhD student in Computer Science at The University of Texas at Austin, advised by <a target="_blank" href="https://sites.utexas.edu/sanghavi/">Prof. Sujay Sanghavi</a>.
-      During Summer 2026, I will be a Student Researcher at Google in Mountain View, CA.
-    </p>
-    <p>
-      I received my Master's degree in CS from UT, and my Bachelor's degree in CSE from Manipal Institute of Technology. During this time, I have had the opportunity to work with <a target="_blank" href="https://www.mrinmaya.io/">Prof. Mrinmaya Sachan</a> (ETH Zürich), <a target="_blank" href="https://lucieflek.github.io/">Prof. Lucie Flek</a> (University of Marburg), <a target="_blank" href="https://www.mjmrsc.com/">Prof. Marie-Jean Meurs</a> (MITACS Globalink, University of Quebec in Montreal), and <a target="_blank" href="https://ece.iisc.ac.in/~aditya/">Prof. Aditya Gopalan</a> (Indian Institute of Science), and <a target="_blank" href="https://eunsol.github.io">Prof. Eunsol Choi</a> (UT Austin/NYU).
-    </p>
-    <p class="center">
-      <a target="_blank" href="files/CV_atula_May2026.pdf">CV</a> &nbsp;&nbsp;|&nbsp;&nbsp;
-      <a target="_blank" href="https://scholar.google.com/citations?hl=en&user=227xMUsAAAAJ">Google Scholar</a> &nbsp;&nbsp;|&nbsp;&nbsp;
-      <a target="_blank" href="https://www.semanticscholar.org/author/A.-Neerkaje/2157860264">Semantic Scholar</a> &nbsp;&nbsp;|&nbsp;&nbsp;
-      <a target="_blank" href="https://www.linkedin.com/in/atula-tejaswi-neerkaje-4b989b157">LinkedIn</a> &nbsp;&nbsp;|&nbsp;&nbsp;
-      <a target="_blank" href="https://github.com/atutej">Github</a> &nbsp;&nbsp;|&nbsp;&nbsp;
-      <a href="notebooks.html">Colab Notebooks</a>
-    </p>
+<div class="wrap">
+  <div class="topbar">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      <span id="themeLabel">Dark</span>
+    </button>
   </div>
 
-  <!-- Research Interests Section -->
-  <div class="container" id="interests">
-    <h2>Research Interests</h2>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-top">
+      <img class="avatar" src="files/me.jpeg" alt="Atula Tejaswi">
+      <h1>Atula Tejaswi</h1>
+    </div>
+    <div class="hero-body">
+      <div class="bio">
+        <p>
+          I'm a PhD student in Computer Science at UT Austin, exploring what's next for capable, reliable frontier models.
+        </p>
+      </div>
+      <div class="experience">
+        <div class="exp-group">
+          <div class="exp-item">
+            <span class="exp-when">Current</span>
+            <div>
+              <div class="exp-role">PhD, Computer Science</div>
+              <div class="exp-org">The University of Texas at Austin · advised by <a href="https://sites.utexas.edu/sanghavi/" target="_blank">Prof. Sujay Sanghavi</a></div>
+            </div>
+          </div>
+          <div class="exp-item">
+            <span class="exp-when">M.S.</span>
+            <div>
+              <div class="exp-role">Computer Science</div>
+              <div class="exp-org">The University of Texas at Austin</div>
+            </div>
+          </div>
+          <div class="exp-item">
+            <span class="exp-when">B.Tech</span>
+            <div>
+              <div class="exp-role">Computer Science &amp; Engineering</div>
+              <div class="exp-org">Manipal Institute of Technology</div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-group">
+          <div class="exp-item">
+            <span class="exp-when">Student Researcher</span>
+            <div>
+              <div class="exp-role">Google</div>
+              <div class="exp-org">Mountain View, CA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="links">
+        <a class="pill" href="files/CV_atula_May2026.pdf" target="_blank">CV</a>
+        <a class="pill" href="https://scholar.google.com/citations?hl=en&user=227xMUsAAAAJ" target="_blank">Google Scholar</a>
+        <a class="pill" href="https://www.semanticscholar.org/author/A.-Neerkaje/2157860264" target="_blank">Semantic Scholar</a>
+        <a class="pill" href="https://www.linkedin.com/in/atula-tejaswi-neerkaje-4b989b157" target="_blank">LinkedIn</a>
+        <a class="pill" href="https://github.com/atutej" target="_blank">GitHub</a>
+        <a class="pill" href="notebooks.html">Colab Notebooks</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Research interests -->
+  <section class="interests">
+    <h2>Research interests</h2>
     <p>
-      My general interests are in Deep Learning and Natural Language Processing. My research aims to advance AI systems that exhibit genuine robustness, intelligence, and continuous adaptivity. I am interested in all critical aspects related to this, including innovative modeling techniques, strategic data utilization, rigorous benchmarking methodologies, and ensuring safety and inherent resilience.
+      I'm interested in post-training and LLM agents. I'm also interested in developing diffusion language models and improving their capabilities relative to autoregressive models.
     </p>
+    <div class="tags">
+      <span class="tag">llm agents</span>
+      <span class="tag">post-training</span>
+      <span class="tag">diffusion language models</span>
+      <span class="tag">data curation</span>
+      <span class="tag">alignment</span>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section class="pubs">
+    <div class="pubs-head">
+      <h2>Papers</h2>
+      <span class="pub-note">* equal contribution</span>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-year="2026">2026</button>
+      <button class="filter-btn" data-year="2025">2025</button>
+      <button class="filter-btn" data-year="2024">2024</button>
+      <button class="filter-btn" data-year="2023">2023</button>
+      <button class="filter-btn" data-year="2022">2022</button>
+    </div>
+
+    <div class="pub-list" id="pubList">
+
+      <article class="pub" data-year="2026">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">arXiv · 2026</div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2606.24855" target="_blank">OpenThoughts-Agent: Data Recipes for Agentic Models</a></h3>
+          <p class="pub-authors">
+            Negin Raoof*, Richard Zhuang*, Marianna Nezhurina*, Etash Guha*, <strong>Atula Tejaswi</strong>, <span class="authors-extra" id="ota-authors-extra">Ryan Marten, Charlie F. Ruan, Tyler Griggs, Alexander Glenn Shaw, Hritik Bansal, E. Kelly Buchanan, Artem Gazizov, Reinhard Heckel, Chinmay Hegde, Sankalp Jajee, Daanish Khazi, Emmanouil Koukoumidis, Xiangyi Li, Hange Liu, Shlok Natarajan, Harsh Raj, Nicholas Roberts, Ethan Shen, Nishad Singhi, Michael Siu, Ashima Suvarna, Hanwen Xing, Patrick Yubeaton, Robert Zhang, Leon Liangyu Chen, Xiaokun Chen, Steven Dillmann, Saadia Gabriel, Xunyi Jiang, Anurag Kashyap, Boxuan Li, Yein Park, Minh Pham, Sujay Sanghavi, Lin Shi, Ke Sun, Yixin Wang, Zhiwei Xu, Erica Zhang, Siyan Zhao, Wanjia Zhao, Jenia Jitsev, Alex Dimakis, Benjamin Feuer†, Ludwig Schmidt†</span> <span class="authors-toggle" id="ota-authors-toggle" onclick="toggleAuthors('ota')">+45 more</span>
+          </p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/abs/2606.24855" target="_blank">Paper</a>
+            <a href="https://www.openthoughts.ai/" target="_blank">Project Page</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2026">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">ICLR 2026 · ReALM-GEN Workshop</div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2602.05000" target="_blank">Entropy Aware Reward Guidance for Diffusion Language Model Alignment</a></h3>
+          <p class="pub-authors"><strong>Atula Tejaswi</strong>*, Litu Rout*, Constantine Caramanis, Sanjay Shakkottai, Sujay Sanghavi</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/abs/2602.05000" target="_blank">Paper</a>
+            <a href="https://atutej.github.io/entrgi-rgrl" target="_blank">Project Page</a>
+            <a href="https://github.com/atutej/entrgi-rgrl" target="_blank">Code</a>
+            <a href="files/EntRGi_ICLR_Poster.pdf" target="_blank">Poster</a>
+            <a href="files/EntRGi_slides.pdf" target="_blank">Slides</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2025">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">COLM 2025</div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2410.20088" target="_blank">RARe: Retrieval Augmented Retrieval With In-Context Examples</a></h3>
+          <p class="pub-authors"><strong>Atula Tejaswi</strong>, Yoonsang Lee, Sujay Sanghavi*, Eunsol Choi*</p>
+          <div class="pub-actions">
+            <a href="https://github.com/atutej/RARe" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2024">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">EMNLP 2024 · Findings</div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2406.14670" target="_blank">Exploring Design Choices for Building Language-Specific LLMs</a></h3>
+          <p class="pub-authors"><strong>Atula Tejaswi</strong>*, Nilesh Gupta*, Eunsol Choi</p>
+          <div class="pub-actions">
+            <a href="https://github.com/atutej/token-language-adaptation" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2024">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">NeurIPS 2024</div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2405.19597" target="_blank">SVFT: Parameter-Efficient Fine-Tuning with Singular Vectors</a></h3>
+          <p class="pub-authors">Vijay Lingam*, <strong>Atula Tejaswi</strong>*, Aditya Vavre*, Aneesh Shetty*, Gautham Krishna Gudur*, Joydeep Ghosh, Alex Dimakis, Eunsol Choi, Aleksandar Bojchevski, Sujay Sanghavi</p>
+          <div class="pub-actions">
+            <a href="https://github.com/VijayLingam95/SVFT" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2024">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">COLM 2024</div>
+          <h3 class="pub-title"><a href="https://openreview.net/forum?id=IA8CWtNkUr#discussion" target="_blank">Early Weight Averaging meets High Learning Rates for LLM Pre-training</a></h3>
+          <p class="pub-authors">Sunny Sanyal*, <strong>Atula Tejaswi</strong>*, Jean Kaddour, Abhishek Kumar, Sujay Sanghavi</p>
+          <div class="pub-actions">
+            <a href="https://github.com/sanyalsunny111/Early_Weight_Avg" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2024">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">NAACL 2024 · Findings</div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2203.02745" target="_blank">The Impact of Differential Privacy on Group Disparity Mitigation</a></h3>
+          <p class="pub-authors">Victor Petrén Bach Hansen*, <strong>Atula Tejaswi</strong>*, Ramit Sawhney, Lucie Flek, Anders Søgaard</p>
+          <div class="pub-actions">
+            <a href="https://github.com/vpetren/fair_dp/" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2024">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">LREC-COLING 2024</div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2024.lrec-main.1232" target="_blank">RISE: Robust Early-exiting Internal Classifiers for Suicide Risk Evaluation</a></h3>
+          <p class="pub-authors">Ritesh Soun, <strong>Atula Tejaswi</strong>, Ramit Sawhney, Nikolaos Aletras, Preslav Nakov</p>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2024">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">LREC-COLING 2024</div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2024.lrec-main.1244" target="_blank">Saliency-Aware Interpolative Augmentation for Multimodal Financial Prediction</a></h3>
+          <p class="pub-authors">Samyak Jain*, Parth Chhabra*, <strong>Atula Tejaswi</strong>*, Puneet Mathur, Ramit Sawhney, Shivam Agarwal, Preslav Nakov, Sudheer Chava, Dinesh Manocha</p>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2023">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">SIGIR 2023</div>
+          <h3 class="pub-title"><a href="https://dl.acm.org/doi/abs/10.1145/3539618.3592008" target="_blank">Learning Through Interpolative Augmentation of Dynamic Curvature Spaces</a></h3>
+          <p class="pub-authors">Parth Chhabra*, <strong>Atula Tejaswi</strong>*, Shivam Agarwal, Ramit Sawhney, Megh Thakkar, Preslav Nakov, Sudheer Chava</p>
+          <div class="pub-actions">
+            <a href="https://github.com/gtfintechlab/shmix" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2023">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">ICWSM 2023</div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2209.02022" target="_blank">How Much User Context Do We Need? Privacy by Design in Mental Health NLP Applications</a></h3>
+          <p class="pub-authors">Ramit Sawhney*, <strong>Atula Tejaswi</strong>*, Ivan Habernal, Lucie Flek</p>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2022">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">EMNLP 2022 · Findings</div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2022.findings-emnlp.471/" target="_blank">Tweet Based Reach Aware Temporal Attention Network for NFT Valuation</a></h3>
+          <p class="pub-authors">Ramit Sawhney, Megh Thakkar, Ritesh Soun, <strong>Atula Tejaswi</strong>, Vasu Sharma, Dipanwita Guhathakurta, Sudheer Chava</p>
+          <div class="pub-actions">
+            <a href="https://github.com/soun-research/TBRT-NFT-valuation" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2022">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">ACM Multimedia 2022</div>
+          <h3 class="pub-title"><a href="https://dl.acm.org/doi/abs/10.1145/3503161.3548380" target="_blank">MONOPOLY: Financial Prediction from MONetary POLicY Conference Videos Using Multimodal Cues</a></h3>
+          <p class="pub-authors">Puneet Mathur, <strong>Atula Tejaswi</strong>, Malika Chhibber, Ramit Sawhney, Fu-Ming Guo, Franck Dernoncourt, Sanghamitra Dutta, Dinesh Manocha</p>
+          <div class="pub-actions">
+            <a href="https://github.com/monopoly-monitory-policy-calls/MONOPOLY" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2022">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">SIGIR 2022</div>
+          <h3 class="pub-title"><a href="https://dl.acm.org/doi/abs/10.1145/3477495.3532068" target="_blank">Towards Suicide Ideation Detection Through Online Conversational Context</a></h3>
+          <p class="pub-authors">Ramit Sawhney*, Shivam Agarwal*, <strong>Atula Tejaswi</strong>*, Nikolaos Aletras, Preslav Nakov, Lucie Flek</p>
+          <div class="pub-actions">
+            <a href="https://github.com/caisa-lab/hcn-sigir" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2022">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">AISTATS 2022</div>
+          <h3 class="pub-title"><a href="https://proceedings.mlr.press/v151/sawhney22a.html" target="_blank">Orthogonal Multi-Manifold Enriching of Directed Networks</a></h3>
+          <p class="pub-authors">Ramit Sawhney*, Shivam Agarwal*, <strong>Atula Tejaswi</strong>*, Kapil Pathak*</p>
+          <div class="pub-actions">
+            <a href="https://github.com/atutej/MRIL" target="_blank">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2022">
+        <span class="pub-dot"></span>
+        <div class="pub-card">
+          <div class="pub-venue">ACL 2022</div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2022.acl-short.70/" target="_blank">A Risk-Averse Mechanism for Suicidality Assessment on Social Media</a></h3>
+          <p class="pub-authors">Ramit Sawhney*, <strong>Atula Tejaswi</strong>*, Manas Gaur</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="collab-section">
+    <h2>Research Journey</h2>
     <p>
-      I have previously worked on a broad range of NLP and ML application domains including Computational Social Science, Multimodal Learning, and Privacy-Preserving Deep Learning.
+      Along the way, I've had the chance to work with <a href="https://www.mrinmaya.io/" target="_blank">Prof. Mrinmaya Sachan</a> (ETH Zürich), <a href="https://lucieflek.github.io/" target="_blank">Prof. Lucie Flek</a> (University of Marburg), <a href="https://www.mjmrsc.com/" target="_blank">Prof. Marie-Jean Meurs</a> (MITACS Globalink, University of Quebec in Montreal), <a href="https://ece.iisc.ac.in/~aditya/" target="_blank">Prof. Aditya Gopalan</a> (Indian Institute of Science), and <a href="https://eunsol.github.io" target="_blank">Prof. Eunsol Choi</a> (UT Austin/NYU).
     </p>
-  </div>
+  </section>
 
-  <!-- Publications Section -->
-  <div class="container" id="publications">
-    <h2>Papers</h2>
-    <small><small>* indicates equal contribution</small></small>
-    <ul class="publication-list">
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://arxiv.org/abs/2602.05000" style="color:brown; text-decoration: none;">
-                    <u>Entropy Aware Reward Guidance for Diffusion Language Model Alignment</u>
-                </a>
-            </papertitle>
-            <br>
-            <strong>Atula Tejaswi</strong>*, Litu Rout*, Constantine Caramanis, Sanjay Shakkottai, Sujay Sanghavi
-            <br>
-            <em>ICLR 2026 ReALM-GEN Workshop</em>
-            <br>
-            <a target="_blank" href="https://arxiv.org/abs/2602.05000">Paper</a>
-            &nbsp;|&nbsp;
-            <a target="_blank" href="https://atutej.github.io/entrgi-rgrl">Project Page</a>
-            &nbsp;|&nbsp;
-            <a target="_blank" href="https://github.com/atutej/entrgi-rgrl">Code</a>
-            &nbsp;|&nbsp;
-            <a target="_blank" href="files/EntRGi_ICLR_Poster.pdf">ReALM-GEN Poster</a>
-            &nbsp;|&nbsp;
-            <a target="_blank" href="files/EntRGi_slides.pdf">Slides</a>
-        </li>
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://arxiv.org/abs/2410.20088" style="color:brown; text-decoration: none;">
-                    <u>RARe: Retrieval Augmented Retrieval With In-Context Examples</u>
-                </a>
-            </papertitle>
-            <br>
-            <strong>Atula Tejaswi</strong>, Yoonsang Lee, Sujay Sanghavi*, Eunsol Choi*
-            <br>
-            <em>COLM 2025</em>
-            <br>
-            <a target="_blank" href="https://github.com/atutej/RARe">Code</a>
-        </li>
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://arxiv.org/abs/2406.14670" style="color:brown; text-decoration: none;">
-                    <u>Exploring Design Choices for Building Language-Specific LLMs</u>
-                </a>
-            </papertitle>
-            <br>
-            <strong>Atula Tejaswi</strong>*, Nilesh Gupta*, Eunsol Choi
-            <br>
-            <em>EMNLP 2024 (Findings)</em>
-            <br>
-            <a target="_blank" href="https://github.com/atutej/token-language-adaptation">Code</a>
-        </li>
-        
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://arxiv.org/abs/2405.19597" style="color:brown; text-decoration: none;">
-                    <u>SVFT: Parameter-Efficient Fine-Tuning with Singular Vectors</u>
-                </a>
-            </papertitle>
-            <br>
-            Vijay Lingam*, <strong>Atula Tejaswi</strong>*, Aditya Vavre*, Aneesh Shetty*, Gautham Krishna Gudur*, Joydeep Ghosh, Alex Dimakis, Eunsol Choi, Aleksandar Bojchevski, Sujay Sanghavi
-            <br>
-            <em>NeurIPS 2024</em>
-            <br>
-            <a target="_blank" href="https://github.com/VijayLingam95/SVFT">Code</a>
-        </li>
-
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://openreview.net/forum?id=IA8CWtNkUr#discussion" style="color:brown; text-decoration: none;">
-                    <u>Early Weight Averaging meets High Learning Rates for LLM Pre-training</u>
-                </a>
-            </papertitle>
-            <br>
-            Sunny Sanyal*, <strong>Atula Tejaswi</strong>*, Jean Kaddour, Abhishek Kumar, Sujay Sanghavi
-            <br>
-            <em>COLM 2024</em>
-            <br>
-            <a target="_blank" href="https://github.com/sanyalsunny111/Early_Weight_Avg">Code</a>
-        </li>
-
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://arxiv.org/abs/2203.02745" style="color:brown; text-decoration: none;">
-                    <u>The Impact of Differential Privacy on Group Disparity Mitigation</u>
-                </a>
-            </papertitle>
-            <br>
-            Victor Petrén Bach Hansen*, 
-            <strong>Atula Tejaswi*</strong>, 
-            Ramit Sawhney, 
-            Lucie Flek, 
-            Anders Søgaard
-            <br>
-            <em>NAACL 2024 (Findings)</em>  
-            <br>
-            <a target="_blank" href="https://github.com/vpetren/fair_dp/">Code</a>
-        </li>
-
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://aclanthology.org/2024.lrec-main.1232" style="color:brown; text-decoration: none;">
-                    <u>RISE: Robust Early-exiting Internal Classifiers for Suicide Risk Evaluation</u>
-                </a>
-            </papertitle>
-            <br>
-            Ritesh Soun, <strong>Atula Tejaswi</strong>, Ramit Sawhney, Nikolaos Aletras, Preslav Nakov
-            <br>
-            <em>LREC COLING 2024</em>
-            <br>
-        </li>
-        
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://aclanthology.org/2024.lrec-main.1244" style="color:brown; text-decoration: none;">
-                    <u>Saliency-Aware Interpolative Augmentation for Multimodal Financial Prediction</u>
-                </a>
-            </papertitle>
-            <br>
-            Samyak Jain*, Parth Chhabra*, <strong>Atula Tejaswi</strong>*, Puneet Mathur, Ramit Sawhney, Shivam Agarwal, Preslav Nakov, Sudheer Chava, Dinesh Manocha
-            <br>
-            <em>LREC COLING 2024</em>
-            <br>
-        </li>
-
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://dl.acm.org/doi/abs/10.1145/3539618.3592008" style="color:brown; text-decoration: none;">
-                    <u>Learning Through Interpolative Augmentation of Dynamic Curvature Spaces</u>
-                </a>
-            </papertitle>
-            <br>
-            Parth Chhabra*, <strong>Atula Tejaswi*</strong>, Shivam Agarwal, Ramit Sawhney, Megh Thakkar, Preslav Nakov, Sudheer Chava
-            <br>
-            <em>SIGIR 2023</em>
-            <br>
-            <a target="_blank" href="https://github.com/gtfintechlab/shmix">Code</a>
-        </li>
-        
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://arxiv.org/abs/2209.02022" style="color:brown; text-decoration: none;">
-                    <u>How Much User Context Do We Need? Privacy by Design in Mental Health NLP Applications</u>
-                </a>
-            </papertitle>
-            <br>
-            Ramit Sawhney*, <strong>Atula Tejaswi*</strong>, Ivan Habernal, Lucie Flek
-            <br>
-            <em>ICWSM 2023</em>
-            <br>
-        </li>
-        
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://aclanthology.org/2022.findings-emnlp.471/" style="color:brown; text-decoration: none;">
-                    <u>Tweet Based Reach Aware Temporal Attention Network for NFT Valuation</u>
-                </a>
-            </papertitle>
-            <br>
-            Ramit Sawhney, Megh Thakkar, Ritesh Soun, <strong>Atula Tejaswi</strong>, Vasu Sharma, Dipanwita Guhathakurta, Sudheer Chava
-            <br>
-            <em>EMNLP 2022 (Findings)</em>
-            <br>
-            <a target="_blank" href="https://github.com/soun-research/TBRT-NFT-valuation">Code</a>
-        </li>
-
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://dl.acm.org/doi/abs/10.1145/3503161.3548380" style="color:brown; text-decoration: none;">
-                    <u>MONOPOLY: Financial Prediction from MONetary POLicY Conference Videos Using Multimodal Cues</u>
-                </a>
-            </papertitle>
-            <br>
-            Puneet Mathur, 
-            <strong>Atula Tejaswi</strong>, 
-            Malika Chhibber, 
-            Ramit Sawhney, 
-            Fu-Ming Guo, 
-            Franck Dernoncourt, 
-            Sanghamitra Dutta, 
-            Dinesh Manocha
-            <br>
-            <em>ACM Multimedia 2022</em>  
-            <br>
-            <a target="_blank" href="https://github.com/monopoly-monitory-policy-calls/MONOPOLY">Code</a>
-        </li>
-    
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://dl.acm.org/doi/abs/10.1145/3477495.3532068" style="color:brown; text-decoration: none;">
-                    <u>Towards Suicide Ideation Detection Through Online Conversational Context</u>
-                </a>
-            </papertitle>
-            <br>
-            Ramit Sawhney*, 
-            Shivam Agarwal*, 
-            <strong>Atula Tejaswi*</strong>, 
-            Nikolaos Aletras, 
-            Preslav Nakov, 
-            Lucie Flek
-            <br>
-            <em>SIGIR 2022</em>  
-            <br>
-            <a target="_blank" href="https://github.com/caisa-lab/hcn-sigir">Code</a>
-        </li>
-    
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://proceedings.mlr.press/v151/sawhney22a.html" style="color:brown; text-decoration: none;">
-                    <u>Orthogonal Multi-Manifold Enriching of Directed Networks</u>
-                </a>
-            </papertitle>
-            <br>
-            Ramit Sawhney*, 
-            Shivam Agarwal*, 
-            <strong>Atula Tejaswi*</strong>, 
-            Kapil Pathak*
-            <br>
-            <em>AISTATS 2022</em>  
-            <br>
-            <a target="_blank" href="https://github.com/atutej/MRIL">Code</a>
-        </li>
-    
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://aclanthology.org/2022.acl-short.70/" style="color:brown; text-decoration: none;">
-                    <u>A Risk-Averse Mechanism for Suicidality Assessment on Social Media</u>
-                </a>
-            </papertitle>
-            <br>
-            Ramit Sawhney*, 
-            <strong>Atula Tejaswi*</strong>, 
-            Manas Gaur
-            <br>
-            <em>ACL 2022</em>  
-            <br>
-        </li>
-    
-        <li class="publication-item">
-            <papertitle style="color:brown;">
-                <a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/9747531/" style="color:brown; text-decoration: none;">
-                    <u>Intermix: An Interference-Based Data Augmentation and Regularization Technique for Automatic Deep Sound Classification</u>
-                </a>
-            </papertitle>
-            <br>
-            Ramit Sawhney, 
-            <strong>Atula Tejaswi</strong>
-            <br>
-            <em>ICASSP 2022</em>  
-            <br>
-            <a target="_blank" href="https://github.com/scaleracademy/InterMix-ICASSP">Code</a>
-        </li>
-    </ul>
+  <footer>
+    atutej.github.io — last updated Aug 2026
+  </footer>
 </div>
 
+<script>
+  // ---- author expand/collapse ----
+  function toggleAuthors(id){
+    var extra = document.getElementById(id + '-authors-extra');
+    var toggle = document.getElementById(id + '-authors-toggle');
+    var expanded = extra.classList.toggle('expanded');
+    toggle.textContent = expanded ? 'show less' : '+45 more';
+  }
+
+  // ---- theme toggle ----
+  (function(){
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var icon = document.getElementById('themeIcon');
+    var label = document.getElementById('themeLabel');
+
+    var sun = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    var moon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+    function apply(theme){
+      root.setAttribute('data-theme', theme);
+      if(theme === 'dark'){
+        icon.innerHTML = sun;
+        label.textContent = 'Light';
+      } else {
+        icon.innerHTML = moon;
+        label.textContent = 'Dark';
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch(e){}
+    var prefersDark = false; // always default to the light theme regardless of system preference
+    apply(saved || (prefersDark ? 'dark' : 'light'));
+
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem('theme', next); } catch(e){}
+    });
+  })();
+
+  // ---- filters (single-select; exactly one year at a time) ----
+  (function(){
+    var filters = document.querySelectorAll('.filter-btn');
+    var pubs = document.querySelectorAll('.pub');
+
+    function apply(year){
+      pubs.forEach(function(pub){
+        pub.classList.toggle('hide', pub.getAttribute('data-year') !== year);
+      });
+    }
+
+    filters.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        filters.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        apply(btn.getAttribute('data-year'));
+      });
+    });
+
+    // apply the default selection (whichever chip is marked active in the markup)
+    var initial = document.querySelector('.filter-btn.active') || filters[0];
+    if(initial){
+      initial.classList.add('active');
+      apply(initial.getAttribute('data-year'));
+    }
+  })();
+
+  // ---- scroll reveal ----
+  (function(){
+    var items = document.querySelectorAll('.pub');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(i){ i.classList.add('in-view'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(function(i){ obs.observe(i); });
+  })();
+</script>
+
+</body>
+</html>
